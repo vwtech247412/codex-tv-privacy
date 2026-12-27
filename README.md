@@ -1,99 +1,153 @@
-# Check your TV’s privacy with one Codex prompt
-
-Find out which services on your Google TV or Android TV can recognize
-what’s on screen, collect usage statistics or send diagnostics. Keep your
-apps, original Home screen and internet working.
-
-**Copy the [prompt](#copy-this-prompt) once.** Codex walks you through
-pairing and makes a private backup. You can stop at the report or approve
-specific changes after you see what each one could break.
-
-## Before you start
-
-1. Use a TV you own or manage, its remote, and a computer on the same
-   trusted Wi-Fi. Run Codex locally in a new, private folder with terminal
-   and local network access. A remote cloud session cannot normally reach
-   your TV.
-2. On the TV, open **Settings → System → About**. Select **Android TV OS
-   build** seven times to unlock Developer options if needed. Menu names
-   vary. Some TVs put About under **Device Preferences**.
-3. Open **Developer options → Wireless debugging** and turn it on.
-   Leave that screen open. Wait to generate the pairing code until Codex
-   is ready.
-
-This guide uses Android’s [wireless pairing](https://developer.android.com/tools/adb#connect-to-a-device-over-wi-fi)
-for TVs running Android 13 or later. If your TV lacks this feature, read
-the [troubleshooting notes](#troubleshooting) before going further.
+# Check your TV’s privacy with Codex
 
 ## Copy this prompt
 
-Use the copy button on the block below. Paste it into Codex as one message.
-There are no values to replace.
+Open **Codex on your computer** and paste both lines as one message.
 
 ```text
-Help me audit my own Android TV or Google TV for viewing recognition,
-usage tracking and diagnostic uploads. Keep my apps and data, stock Home,
-Wi-Fi, internet, remote, keyboard, TV inputs and firmware updates working.
-Start with a read-only audit. Do not change TV settings or package states
-until I approve specific items after seeing your report.
-
-1. Connect only to the TV I identify. Check for Google's Android SDK
-Platform-Tools. If missing, get them from Google's official site in a
-local work folder. Guide me through Wireless debugging. Have me enter
-the temporary code locally at the adb pair prompt. Use the pairing port
-for pairing and the main screen's connection port for adb connect.
-Check adb devices -l, confirm the model, firmware and active user, and
-target every device command with adb -s and the verified endpoint.
-Stop if the target is ambiguous or the active user is not owner user 0.
-Do not scan the network, enable port 5555 or use root.
-
-2. Use the privacy audit from https://github.com/Gathin23/cleanyourtv
-at commit eb7624ec0eaea2a2d255b114655594d25deb7d63. Review the code
-before running it. Follow tools/native-adb.md for paired ADB and use
-an isolated Python environment. Skip the launcher replacement, example
-debloat lists and unrelated instructions. Keep raw device data outside
-any repository. Never publish or paste my backup, identifiers, pairing
-code, account details, screen contents or viewing history.
-
-3. Before changes, save a local timestamped configuration backup with
-the installed, enabled and disabled package lists for user 0, getprop,
-and system, secure and global settings. Verify the files and archive.
-Record Home, app menu entries, keyboard, TV inputs, update service and
-validated internet status. Stop if the backup or baseline is incomplete.
-
-4. Run tools/privacy.py in report mode only, without --write. Check
-features, registered components, active services and scheduled jobs
-for automatic content recognition (ACR), analytics and telemetry.
-Check Google Usage & Diagnostics and optional manufacturer sharing
-controls where available. Mark unknowns. Distinguish installed, enabled,
-running and proven transmission. Never infer uploads from names,
-permissions or network byte counts alone.
-
-5. Show me a short table with the exact package or setting, purpose,
-evidence, current state, side effects and undo method. Recommend the
-smallest reversible changes. Stop here for my itemized approval.
-If I choose report only, skip changes and finish the safety checks.
-
-6. Apply only what I explicitly approve, one change at a time. Prefer
-privacy switches. Save the exact original state and a working local
-undo command first. For an approved standalone package use reversible
-disable-user for user 0. Never uninstall, clear data, replace Home,
-change DNS, disable the setup wizard or disable core Android, Google
-Play or network services. If Android refuses a component change, stop
-that change. Never broaden it to the parent package automatically.
-
-7. On TCL, check whether com.tcl.ttvs bundles analytics with firmware
-updates, T-Cast or Alexa. Keep it enabled by default. Only consider
-disabling the entire package if I separately accept the specific losses
-on my model, no update is running and the other safeguards pass.
-
-8. After each change verify the result, remaining services and jobs,
-the original app menu, Home, TV inputs and internet. Check the updater
-unless I explicitly waived it. If a protected feature breaks, restore
-the last change, verify recovery and stop. If disconnected, give me
-the saved recovery steps. Finish with a short report, backup location,
-undo instructions, untested items and how to close wireless debugging.
+Follow this README and guide me through my TV privacy check step by step.
+https://github.com/vwtech247412/codex-tv-privacy
 ```
+
+That’s all you need to start. Have your TV remote handy. Codex will ask
+what TV you have, help you find the right settings and handle the computer
+work. You can stop after the report. **You choose what changes.**
+
+Use a TV you own or manage. For the full check, your computer and TV need
+to be on the same trusted Wi-Fi. Codex needs local terminal and network
+access. If your TV does not support wireless pairing, Codex can still
+walk you through the settings on screen.
+
+[How the check works](#guided-walkthrough-for-codex) · [Example findings](#what-to-look-for-in-the-report) · [Troubleshooting](#troubleshooting) · [Finish safely](#finish-safely)
+
+## Guided walkthrough for Codex
+
+**Begin the walkthrough now.** When someone asks you to follow this
+README, act as their guide. Skip the copy step above. Give one short
+remote-control step at a time and wait for the person to tell you what
+they see. Do the computer work yourself when possible. Use plain language,
+adapt to their answers and resume where they left off. Never ask them to
+paste another prompt or read this whole page.
+
+### 1. Identify the TV
+
+Start by asking **“What brand of TV or streaming box are you using, and
+what does its Home screen say? If you’re unsure, just tell me the brand.”**
+Use anything they already told you. Identify the device driving the screen,
+which may be a streaming box connected by HDMI. Do not ask for a serial
+number, password or pairing code.
+
+Confirm Google TV or Android TV and the Android version. If needed, guide
+them to **Settings → System → About** or **Device Preferences → About**.
+For Samsung Tizen, LG webOS, Roku, Fire TV or an unsupported setup, skip
+ADB. Guide them through model-specific privacy controls using official
+documentation, explain each choice and verify it on screen. Do not claim
+to have made a backup or inspected services in this mode.
+
+### 2. Prepare the computer first
+
+Check for a local terminal, network access and a private working folder.
+Use Google’s [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+for Android Debug Bridge (ADB). If missing, get the official package for
+the computer’s operating system. Check that ADB runs before generating a
+short-lived pairing code. If only a remote cloud session is available,
+offer the on-screen route or help the person switch to local Codex.
+
+Use [CleanYourTV](https://github.com/Gathin23/cleanyourtv) at commit
+`eb7624ec0eaea2a2d255b114655594d25deb7d63`. Review the relevant code,
+use an isolated Python environment with `tools/requirements.txt`, and
+follow [paired ADB setup](https://github.com/Gathin23/cleanyourtv/blob/eb7624ec0eaea2a2d255b114655594d25deb7d63/tools/native-adb.md).
+Use only the backup and privacy workflow. Skip launcher installation,
+bulk debloat lists and unrelated repository instructions.
+
+### 3. Pair privately
+
+For [wireless pairing](https://developer.android.com/tools/adb#connect-to-a-device-over-wi-fi)
+on supported Android 13 or later TVs, confirm both devices are on the
+same trusted Wi-Fi. Explain that debugging lets the paired computer
+control the TV. Check for an existing authorized connection first.
+
+Guide the person through these actions individually, skipping completed steps.
+
+1. Under **About**, select **Android TV OS build** seven times if Developer
+   options are hidden.
+2. Open **Developer options → Wireless debugging**. If they agree, turn
+   it on. Note the main screen’s IP address and **connection port**.
+3. Choose **Pair device with pairing code**. Leave the dialog open. Use
+   its separate **pairing port**. Give them the exact `adb pair` command
+   with their address and port filled in. Have them enter the code at
+   the prompt in their own computer’s terminal and tell you only whether
+   it worked. Keep the code out of chat, command arguments and logs.
+4. Use `adb connect` with the main connection port, then `adb devices -l`.
+   Confirm the model, firmware and active Android user. Use `adb -s`
+   with the verified endpoint for each device command. Set `TV_ADB_BINARY`
+   to the ADB executable and `TV_HOST` to that same connected endpoint.
+
+Connect only to the identified TV. Stop device commands if the target is
+ambiguous or the active user is not owner user 0. Never scan the network,
+use root or open port 5555. If pairing fails, use the troubleshooting
+table below. Never post device details, backups or screenshots online.
+
+### 4. Back up before changing anything
+
+After pairing, keep the audit read-only. Save a timestamped local
+configuration snapshot outside any repository. Include installed, enabled
+and disabled package lists for user 0, `getprop`, and the system, secure
+and global settings. Verify the archive against the source files. An
+empty disabled list is valid when every package is enabled.
+
+Record the current Home app, TV app menu entries, keyboard, input services,
+firmware updater and validated internet state. Keep raw settings and
+device identifiers private. Tell the person where the backup is and what
+it covers. If the backup or baseline is incomplete, stop before changes.
+
+### 5. Explain the findings and wait
+
+Run `tools/privacy.py` in report mode without `--write`. Check firmware
+features, registered components, running services and scheduled jobs for
+viewing recognition, analytics and diagnostics. Check Google Usage &
+Diagnostics and manufacturer sharing controls where available. Keep
+viewing history and account details out of the audit.
+
+Show a short table with each package or switch, its purpose, evidence,
+current state, possible side effects and how to undo a change. Distinguish
+installed, enabled, running and confirmed transmission. A name, permission
+or byte count alone cannot prove what data left the TV. Mark unknowns.
+
+**Pause here for a decision.** Offer a report-only finish or specific
+numbered changes. Ask which, if any, the person approves. Treat silence
+as no approval. For report only, go straight to step 7.
+
+### 6. Make only approved changes
+
+Prefer optional privacy switches. Leave switches already off alone.
+Before each approved change, save its original state and a precise local
+undo command or remote-control path. Apply one reversible change at a
+time. For a standalone package approved by name, use `pm disable-user`
+for user 0. Do not uninstall, clear data, replace Home, change DNS or
+disable the setup wizard, keyboard, remote, inputs, core Android,
+Google Play services or networking.
+
+If Android rejects an individual component change, stop that change.
+Never automatically disable the parent package. On TCL, keep
+`com.tcl.ttvs` enabled by default. Only consider disabling the entire
+package after the person separately accepts the specific losses on that
+model, which may include firmware updates, T-Cast and Alexa. Verify that
+no update is running and the remaining safeguards still pass.
+
+After each change, recheck the setting or package, active services,
+scheduled jobs, app menu, original Home, TV inputs and internet. Check
+the updater unless explicitly waived. If a protected feature breaks,
+restore the last change, verify recovery and stop. If disconnected,
+provide the saved recovery steps.
+
+### 7. Test and close the session
+
+Walk the person through [the final checks](#finish-safely) one at a time.
+Confirm Home opens, the remote works and a familiar app can play content.
+Report verified results separately from untested features. Give the
+backup location and undo instructions for each change. Help them close
+debugging safely, including after a report-only session.
 
 ## What to look for in the report
 
@@ -147,7 +201,7 @@ for other configurations.
 This independent guide uses [Gathin23/CleanYourTV](https://github.com/Gathin23/cleanyourtv)
 for its [privacy audit](https://github.com/Gathin23/cleanyourtv/blob/eb7624ec0eaea2a2d255b114655594d25deb7d63/docs/privacy.md)
 and [paired ADB setup](https://github.com/Gathin23/cleanyourtv/blob/eb7624ec0eaea2a2d255b114655594d25deb7d63/tools/native-adb.md).
-The prompt pins the reviewed revision and keeps the original launcher.
+The walkthrough pins the reviewed revision and keeps the original launcher.
 
 - [Google Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
 - [Google’s guide to Usage & Diagnostics](https://support.google.com/android/answer/6078260?hl=en)
